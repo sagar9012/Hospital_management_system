@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Patients and Their Allocated Doctors" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <template if:true={appointments}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={appointments}
+                    columns={columns}
+                    hide-checkbox-column="false">
+                </lightning-datatable>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
